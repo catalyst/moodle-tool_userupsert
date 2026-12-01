@@ -24,12 +24,10 @@ namespace tool_userupsert;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class upsert_not_configured_exception extends \moodle_exception {
-
     /**
      * Constructor.
      */
     public function __construct() {
         parent::__construct('error:notconfigured', 'tool_userupsert');
     }
-
 }

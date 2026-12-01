@@ -14,12 +14,11 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace tool_userupsert\tests;
+namespace tool_userupsert;
 
 use advanced_testcase;
-use tool_userupsert\more_than_one_user_found_exception;
-use tool_userupsert\user_extractor;
 use dml_read_exception;
+use tool_userupsert\tests\test_helper_trait;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -34,13 +33,13 @@ require_once(__DIR__ . '/test_helper_trait.php');
  *
  * @covers \tool_userupsert\user_extractor
  */
-class user_extractor_test extends advanced_testcase {
+final class user_extractor_test extends advanced_testcase {
     use test_helper_trait;
 
     /**
      * Test we can extract users using fields from {user} table.
      */
-    public function test_get_user_by_field_from_user_table() {
+    public function test_get_user_by_field_from_user_table(): void {
         $this->resetAfterTest();
 
         $user1 = $this->getDataGenerator()->create_user();
@@ -61,7 +60,7 @@ class user_extractor_test extends advanced_testcase {
     /**
      * Test we can extract users using fields from {user} table.
      */
-    public function test_get_user_by_field_from_user_table_deleted_user() {
+    public function test_get_user_by_field_from_user_table_deleted_user(): void {
         $this->resetAfterTest();
 
         $user1 = $this->getDataGenerator()->create_user();
@@ -80,7 +79,7 @@ class user_extractor_test extends advanced_testcase {
     /**
      * Test we can extract users using fields from {user} table.
      */
-    public function test_get_user_by_field_from_user_table_field_does_not_exist() {
+    public function test_get_user_by_field_from_user_table_field_does_not_exist(): void {
         $this->resetAfterTest();
 
         $user = $this->getDataGenerator()->create_user();
@@ -92,7 +91,7 @@ class user_extractor_test extends advanced_testcase {
     /**
      * Test we can extract users using fields from {user} table when multiple users found.
      */
-    public function test_get_user_by_field_from_user_table_when_multiple_users_found() {
+    public function test_get_user_by_field_from_user_table_when_multiple_users_found(): void {
         $this->resetAfterTest();
 
         // Two users with empty idnumber.
@@ -106,7 +105,7 @@ class user_extractor_test extends advanced_testcase {
     /**
      * Test we can extract users using custom profile fields.
      */
-    public function test_get_user_by_custom_profile_field() {
+    public function test_get_user_by_custom_profile_field(): void {
         $this->resetAfterTest();
 
         // Unique fields.
@@ -114,16 +113,40 @@ class user_extractor_test extends advanced_testcase {
         $field2 = $this->add_user_profile_field('field2', 'text', true);
 
         $user1 = $this->getDataGenerator()->create_user();
-        profile_save_data((object)['id' => $user1->id, 'profile_field_' . $field1->shortname => 'User 1 Field 1', 'username' => $user1->username]);
-        profile_save_data((object)['id' => $user1->id, 'profile_field_' . $field2->shortname => 'User 1 Field 2', 'username' => $user1->username]);
+        profile_save_data((object)[
+            'id' => $user1->id,
+            'profile_field_' . $field1->shortname => 'User 1 Field 1',
+            'username' => $user1->username,
+        ]);
+        profile_save_data((object)[
+            'id' => $user1->id,
+            'profile_field_' . $field2->shortname => 'User 1 Field 2',
+            'username' => $user1->username,
+        ]);
 
         $user2 = $this->getDataGenerator()->create_user();
-        profile_save_data((object)['id' => $user2->id, 'profile_field_' . $field1->shortname => 'User 2 Field 1', 'username' => $user2->username]);
-        profile_save_data((object)['id' => $user2->id, 'profile_field_' . $field2->shortname => 'User 2 Field 2', 'username' => $user2->username]);
+        profile_save_data((object)[
+            'id' => $user2->id,
+            'profile_field_' . $field1->shortname => 'User 2 Field 1',
+            'username' => $user2->username,
+        ]);
+        profile_save_data((object)[
+            'id' => $user2->id,
+            'profile_field_' . $field2->shortname => 'User 2 Field 2',
+            'username' => $user2->username,
+        ]);
 
         $user3 = $this->getDataGenerator()->create_user();
-        profile_save_data((object)['id' => $user3->id, 'profile_field_' . $field1->shortname => 'User 3 Field 1', 'username' => $user3->username]);
-        profile_save_data((object)['id' => $user3->id, 'profile_field_' . $field2->shortname => 'User 3 Field 2', 'username' => $user3->username]);
+        profile_save_data((object)[
+            'id' => $user3->id,
+            'profile_field_' . $field1->shortname => 'User 3 Field 1',
+            'username' => $user3->username,
+        ]);
+        profile_save_data((object)[
+            'id' => $user3->id,
+            'profile_field_' . $field2->shortname => 'User 3 Field 2',
+            'username' => $user3->username,
+        ]);
         delete_user($user3);
 
         // Should find users.
@@ -160,7 +183,7 @@ class user_extractor_test extends advanced_testcase {
     /**
      * Test we can not extract users using custom profile fields when found multiple users.
      */
-    public function test_get_user_by_custom_profile_field_when_multiple_users_found() {
+    public function test_get_user_by_custom_profile_field_when_multiple_users_found(): void {
         $this->resetAfterTest();
 
         // Non unique fields.
@@ -168,12 +191,28 @@ class user_extractor_test extends advanced_testcase {
         $field2 = $this->add_user_profile_field('field2', 'text');
 
         $user1 = $this->getDataGenerator()->create_user();
-        profile_save_data((object)['id' => $user1->id, 'profile_field_' . $field1->shortname => 'User 1 Field 1', 'username' => $user1->username]);
-        profile_save_data((object)['id' => $user1->id, 'profile_field_' . $field2->shortname => 'User 1 Field 2', 'username' => $user1->username]);
+        profile_save_data((object)[
+            'id' => $user1->id,
+            'profile_field_' . $field1->shortname => 'User 1 Field 1',
+            'username' => $user1->username,
+        ]);
+        profile_save_data((object)[
+            'id' => $user1->id,
+            'profile_field_' . $field2->shortname => 'User 1 Field 2',
+            'username' => $user1->username,
+        ]);
 
         $user2 = $this->getDataGenerator()->create_user();
-        profile_save_data((object)['id' => $user2->id, 'profile_field_' . $field1->shortname => 'User 1 Field 1', 'username' => $user2->username]);
-        profile_save_data((object)['id' => $user2->id, 'profile_field_' . $field2->shortname => 'User 1 Field 2', 'username' => $user2->username]);
+        profile_save_data((object)[
+            'id' => $user2->id,
+            'profile_field_' . $field1->shortname => 'User 1 Field 1',
+            'username' => $user2->username,
+        ]);
+        profile_save_data((object)[
+            'id' => $user2->id,
+            'profile_field_' . $field2->shortname => 'User 1 Field 2',
+            'username' => $user2->username,
+        ]);
 
         $this->expectException(more_than_one_user_found_exception::class);
         user_extractor::get_user('profile_field_field1', 'User 1 Field 1');
@@ -182,7 +221,7 @@ class user_extractor_test extends advanced_testcase {
     /**
      * Test is_email_taken.
      */
-    public function test_is_email_taken() {
+    public function test_is_email_taken(): void {
         $this->resetAfterTest();
 
         $user = $this->getDataGenerator()->create_user();
@@ -199,7 +238,7 @@ class user_extractor_test extends advanced_testcase {
     /**
      * Test is_username_taken.
      */
-    public function test_is_username_taken() {
+    public function test_is_username_taken(): void {
         $this->resetAfterTest();
 
         $user = $this->getDataGenerator()->create_user();
@@ -212,5 +251,4 @@ class user_extractor_test extends advanced_testcase {
         delete_user($user);
         $this->assertFalse(user_extractor::is_username_taken($user->username));
     }
-
 }

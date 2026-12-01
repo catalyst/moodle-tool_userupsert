@@ -28,6 +28,6 @@ $capabilities = [
     'tool/userupsert:upsert' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
-        'archetypes' => []
+        'archetypes' => [],
     ],
 ];

@@ -14,15 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
-namespace tool_userupsert\tests;
+namespace tool_userupsert;
 
 use advanced_testcase;
 use core_external\external_api;
-use tool_userupsert\config;
 use context_system;
 use tool_userupsert\event\upsert_failed;
 use tool_userupsert\event\upsert_succeeded;
+use tool_userupsert\tests\test_helper_trait;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -37,7 +36,7 @@ require_once(__DIR__ . '/test_helper_trait.php');
  *
  * @covers \tool_userupsert\external\upsert
  */
-class upsert_test extends advanced_testcase {
+final class upsert_test extends advanced_testcase {
     use test_helper_trait;
 
     /**
@@ -75,7 +74,7 @@ class upsert_test extends advanced_testcase {
     /**
      * Test upsert without permissions.
      */
-    public function test_upsert_without_permissions() {
+    public function test_upsert_without_permissions(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         $this->config = new config();
@@ -88,7 +87,7 @@ class upsert_test extends advanced_testcase {
 
         $data = $this->get_web_service_data();
         $response = external_api::call_external_function('tool_userupsert_upsert_users', [
-            'users' => [$data]
+            'users' => [$data],
         ]);
 
         $this->verify_error($response);
@@ -101,7 +100,7 @@ class upsert_test extends advanced_testcase {
     /**
      * Test upsert with invalid params.
      */
-    public function test_upsert_invalid_params() {
+    public function test_upsert_invalid_params(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         $this->config = new config();
@@ -114,7 +113,7 @@ class upsert_test extends advanced_testcase {
         $data['invalid'] = 'test';
 
         $response = external_api::call_external_function('tool_userupsert_upsert_users', [
-            'users' => [$data]
+            'users' => [$data],
         ]);
 
         $this->verify_error($response);
@@ -123,7 +122,8 @@ class upsert_test extends advanced_testcase {
             $response['exception']->message
         );
         $this->assertStringContainsString(
-            'users => Invalid parameter value detected (Unexpected keys (invalid) detected in parameter array.): Unexpected keys (invalid) detected in parameter array',
+            'users => Invalid parameter value detected (Unexpected keys (invalid) detected in parameter array.): '
+                . 'Unexpected keys (invalid) detected in parameter array',
             $response['exception']->debuginfo
         );
     }
@@ -131,7 +131,7 @@ class upsert_test extends advanced_testcase {
     /**
      * Test upsert if the plugin is not configured
      */
-    public function test_upsert_the_plugin_is_not_configured() {
+    public function test_upsert_the_plugin_is_not_configured(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -147,7 +147,7 @@ class upsert_test extends advanced_testcase {
         set_config('data_map_username', '', 'tool_userupsert');
 
         $response = external_api::call_external_function('tool_userupsert_upsert_users', [
-            'users' => [$data]
+            'users' => [$data],
         ]);
 
         $this->verify_error($response);
@@ -160,7 +160,7 @@ class upsert_test extends advanced_testcase {
     /**
      * Test upsert if it fails for a user.
      */
-    public function test_upsert_failed() {
+    public function test_upsert_failed(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -179,7 +179,7 @@ class upsert_test extends advanced_testcase {
         $sink = $this->redirectEvents();
 
         $response = external_api::call_external_function('tool_userupsert_upsert_users', [
-            'users' => [$data, $data]
+            'users' => [$data, $data],
         ]);
 
         $events = $sink->get_events();
@@ -201,7 +201,7 @@ class upsert_test extends advanced_testcase {
     /**
      * Test upsert if matching field is missing.
      */
-    public function test_upsert_failed_because_missing_matching_field() {
+    public function test_upsert_failed_because_missing_matching_field(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -218,7 +218,7 @@ class upsert_test extends advanced_testcase {
         $sink = $this->redirectEvents();
 
         $response = external_api::call_external_function('tool_userupsert_upsert_users', [
-            'users' => [$data]
+            'users' => [$data],
         ]);
 
         $this->verify_success($response);
@@ -254,7 +254,7 @@ class upsert_test extends advanced_testcase {
     /**
      * Test successful upsert.
      */
-    public function test_upsert_succeed() {
+    public function test_upsert_succeed(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         $this->config = new config();
@@ -404,5 +404,4 @@ class upsert_test extends advanced_testcase {
         $this->assertTrue(in_array($usertodelete->username, $succeeded));
         $this->assertFalse($userdeleted);
     }
-
 }

@@ -14,12 +14,9 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace tool_userupsert\tests;
+namespace tool_userupsert;
 
 use advanced_testcase;
-use tool_userupsert\config;
-
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Tests for config class.
@@ -30,12 +27,11 @@ defined('MOODLE_INTERNAL') || die();
  *
  * @covers \tool_userupsert\config
  */
-class config_test extends advanced_testcase {
-
+final class config_test extends advanced_testcase {
     /**
      * Test get webservicefields when empty config.
      */
-    public function test_get_webservicefields_empty_config() {
+    public function test_get_webservicefields_empty_config(): void {
         $config = new config();
         $this->assertEmpty($config->get_web_service_fields());
     }
@@ -43,7 +39,7 @@ class config_test extends advanced_testcase {
     /**
      * Test get webservicefields.
      */
-    public function test_get_webservicefields() {
+    public function test_get_webservicefields(): void {
         $this->resetAfterTest();
 
         $testsetting = <<<SETTING
@@ -70,7 +66,7 @@ SETTING;
     /**
      * Test mandatory fields.
      */
-    public function test_get_mandatory_fields() {
+    public function test_get_mandatory_fields(): void {
         $this->resetAfterTest();
         $config = new config();
 
@@ -92,7 +88,7 @@ SETTING;
     /**
      * Test user match field.
      */
-    public function test_get_user_match_field() {
+    public function test_get_user_match_field(): void {
         $this->resetAfterTest();
 
         $config = new config();
@@ -106,7 +102,7 @@ SETTING;
     /**
      * Test mapping.
      */
-    public function test_get_data_mapping() {
+    public function test_get_data_mapping(): void {
         $this->resetAfterTest();
 
         $config = new config();
@@ -133,7 +129,7 @@ SETTING;
     /**
      * Test we can check that the config is ready.
      */
-    public function test_is_ready() {
+    public function test_is_ready(): void {
         $this->resetAfterTest();
 
         // Nothing configured.
@@ -188,7 +184,7 @@ SETTING;
     /**
      * Test get get_default_auth when empty config.
      */
-    public function test_get_default_auth_empty_config() {
+    public function test_get_default_auth_empty_config(): void {
         $config = new config();
         $this->assertSame('manual', $config->get_default_auth());
     }
@@ -196,12 +192,11 @@ SETTING;
     /**
      * Test get get_default_auth.
      */
-    public function test_get_get_default_auth() {
+    public function test_get_get_default_auth(): void {
         $this->resetAfterTest();
         set_config('defaultauth', 'test', 'tool_userupsert');
 
         $config = new config();
         $this->assertSame('test', $config->get_default_auth());
     }
-
 }

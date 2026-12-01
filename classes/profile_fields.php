@@ -30,7 +30,6 @@ require_once($CFG->dirroot . '/user/profile/lib.php');
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class profile_fields {
-
     /**
      * A list of user matching fields from {user} table
      */
@@ -44,7 +43,7 @@ class profile_fields {
      * A list of supported types of profile fields.
      */
     const SUPPORTED_TYPES_OF_PROFILE_FIELDS = [
-        'text'
+        'text',
     ];
 
     /**
@@ -58,7 +57,7 @@ class profile_fields {
      * @param string $shortname Short name of the profile field.
      * @return string
      */
-    public static function prefix_custom_profile_field(string $shortname) : string {
+    public static function prefix_custom_profile_field(string $shortname): string {
         return self::PROFILE_FIELD_PREFIX . $shortname;
     }
 
@@ -67,7 +66,7 @@ class profile_fields {
      *
      * @return string[]
      */
-    public static function get_supported_match_fields() : array {
+    public static function get_supported_match_fields(): array {
         $fields = [];
 
         foreach (self::MATCH_FIELDS_FROM_USER_TABLE as $name) {
@@ -77,7 +76,7 @@ class profile_fields {
         $customfields = profile_get_custom_fields(true);
 
         if (!empty($customfields)) {
-            $result = array_filter($customfields, function($customfield) {
+            $result = array_filter($customfields, function ($customfield) {
                 return in_array($customfield->datatype, self::SUPPORTED_TYPES_OF_PROFILE_FIELDS) &&
                     $customfield->forceunique == 1;
             });
@@ -101,7 +100,7 @@ class profile_fields {
      * @param string $fieldname User field name.
      * @return bool
      */
-    public static function is_custom_profile_field(string $fieldname) : bool {
+    public static function is_custom_profile_field(string $fieldname): bool {
         return strpos($fieldname, self::PROFILE_FIELD_PREFIX) === 0;
     }
 
@@ -111,7 +110,7 @@ class profile_fields {
      * @param string $fieldname Profile field name from config.
      * @return string
      */
-    public static function get_field_short_name(string $fieldname) : string {
+    public static function get_field_short_name(string $fieldname): string {
         if (self::is_custom_profile_field($fieldname)) {
             $fieldname = substr($fieldname, strlen(self::PROFILE_FIELD_PREFIX), strlen($fieldname));
         }
@@ -145,9 +144,8 @@ class profile_fields {
         // Generate the list of profile fields to allow updates / lock.
         $customfields = array_column(profile_get_custom_fields(true), 'shortname', 'shortname');
         if (!empty($customfields)) {
-
             // Prefix custom profile fields to be able to distinguish.
-            array_walk($customfields, function(&$value) {
+            array_walk($customfields, function (&$value) {
                 $value = self::PROFILE_FIELD_PREFIX . $value;
             });
 
@@ -183,5 +181,4 @@ class profile_fields {
 
         return $fields;
     }
-
 }

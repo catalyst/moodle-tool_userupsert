@@ -16,8 +16,6 @@
 
 namespace tool_userupsert\tests;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Tests helper.
  *
@@ -26,7 +24,6 @@ defined('MOODLE_INTERNAL') || die();
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 trait test_helper_trait {
-
     /**
      * A helper function to create a custom profile field.
      *
@@ -105,5 +102,4 @@ SETTING;
 
         return $data;
     }
-
 }

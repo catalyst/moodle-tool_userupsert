@@ -14,13 +14,10 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace tool_userupsert\tests;
+namespace tool_userupsert;
 
 use advanced_testcase;
-use tool_userupsert\config;
-use tool_userupsert\upsert_not_configured_exception;
-use tool_userupsert\upsert_failed_exception;
-use tool_userupsert\user_manager;
+use tool_userupsert\tests\test_helper_trait;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -35,7 +32,7 @@ require_once(__DIR__ . '/test_helper_trait.php');
  *
  * @covers \tool_userupsert\user_manager
  */
-class user_manager_test extends advanced_testcase {
+final class user_manager_test extends advanced_testcase {
     use test_helper_trait;
 
     /**
@@ -56,7 +53,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test exception thrown if the plugin is not configured.
      */
-    public function test_exception_when_not_configured() {
+    public function test_exception_when_not_configured(): void {
         $this->expectException(upsert_not_configured_exception::class);
         $this->expectExceptionMessage('Upsert plugin is not configured');
         $usermanager = $this->get_user_manager();
@@ -67,7 +64,7 @@ class user_manager_test extends advanced_testcase {
      *
      * @return array
      */
-    public function exception_thrown_if_missing_mandatory_field_data_provider(): array {
+    public static function exception_thrown_if_missing_mandatory_field_data_provider(): array {
         $config = new config();
 
         $data = [];
@@ -85,7 +82,7 @@ class user_manager_test extends advanced_testcase {
      *
      * @param string $mandatoryfield Field for testing.
      */
-    public function test_exception_thrown_if_missing_mandatory_field(string $mandatoryfield) {
+    public function test_exception_thrown_if_missing_mandatory_field(string $mandatoryfield): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -108,7 +105,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test exception if missing user match field.
      */
-    public function test_exception_thrown_if_missing_user_match_field() {
+    public function test_exception_thrown_if_missing_user_match_field(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -134,7 +131,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test incorrect status.
      */
-    public function test_incorrect_status() {
+    public function test_incorrect_status(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         $usermanager = $this->get_user_manager();
@@ -154,7 +151,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test deleting existing user.
      */
-    public function test_can_delete_user_existing_user() {
+    public function test_can_delete_user_existing_user(): void {
         global $DB;
 
         $this->resetAfterTest();
@@ -181,7 +178,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Make sure a new user is not created when status is deleted.
      */
-    public function test_user_is_not_created_if_status_is_deleted() {
+    public function test_user_is_not_created_if_status_is_deleted(): void {
         global $DB;
 
         $this->resetAfterTest();
@@ -206,7 +203,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test invalid email when a new user.
      */
-    public function test_exception_when_invalid_email_new_user() {
+    public function test_exception_when_invalid_email_new_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -226,7 +223,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test invalid email when an existing user.
      */
-    public function test_exception_when_invalid_email_existing_user() {
+    public function test_exception_when_invalid_email_existing_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -248,7 +245,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test not allowed email for a new user.
      */
-    public function test_exception_when_not_allowed_email_new_user() {
+    public function test_exception_when_not_allowed_email_new_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         set_config('allowemailaddresses', 'example.com test.com');
@@ -269,7 +266,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test not allowed email for an existing user.
      */
-    public function test_exception_when_not_allowed_email_existing_user() {
+    public function test_exception_when_not_allowed_email_existing_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         set_config('allowemailaddresses', 'example.com test.com');
@@ -292,7 +289,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test email taken for a new user.
      */
-    public function test_exception_when_taken_email_new_user() {
+    public function test_exception_when_taken_email_new_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -314,7 +311,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test email taken for an existing user.
      */
-    public function test_exception_when_taken_email_existing_user() {
+    public function test_exception_when_taken_email_existing_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -338,7 +335,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test email taken for a new user when allowed to have duplicate emails.
      */
-    public function test_taken_email_when_duplicate_emails_are_allowed_new_user() {
+    public function test_taken_email_when_duplicate_emails_are_allowed_new_user(): void {
         global $DB;
 
         $this->resetAfterTest();
@@ -363,7 +360,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test email taken for an existing user when allowed to have duplicate emails.
      */
-    public function test_taken_email_when_duplicate_emails_are_allowed_existing_user() {
+    public function test_taken_email_when_duplicate_emails_are_allowed_existing_user(): void {
         global $DB;
 
         $this->resetAfterTest();
@@ -391,7 +388,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test username taken for a  new user.
      */
-    public function test_exception_when_taken_username_new_user() {
+    public function test_exception_when_taken_username_new_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         set_config('usermatchfield', 'email', 'tool_userupsert');
@@ -412,7 +409,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test user name taken for an existing user.
      */
-    public function test_exception_when_taken_username_existing_user() {
+    public function test_exception_when_taken_username_existing_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         set_config('usermatchfield', 'email', 'tool_userupsert');
@@ -436,7 +433,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test invalid auth for a new user.
      */
-    public function test_exception_invalid_auth_new_user() {
+    public function test_exception_invalid_auth_new_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -456,7 +453,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test invalid auth for an existing user.
      */
-    public function test_exception_invalid_auth_existing_user() {
+    public function test_exception_invalid_auth_existing_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -479,7 +476,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test invalid username when a new user.
      */
-    public function test_exception_invalid_username_when_new_user() {
+    public function test_exception_invalid_username_when_new_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         set_config('usermatchfield', 'email', 'tool_userupsert');
@@ -493,14 +490,16 @@ class user_manager_test extends advanced_testcase {
         unset($data[$this->config->get_data_mapping()['password']]);
 
         $this->expectException(upsert_failed_exception::class);
-        $this->expectExceptionMessage('Error updating profile fields. Error: The username must be in lower case (The username must be in lower case)');
+        $this->expectExceptionMessage(
+            'Error updating profile fields. Error: The username must be in lower case (The username must be in lower case)'
+        );
         $usermanager->upsert_user($data);
     }
 
     /**
      * Test invalid username when an existing user.
      */
-    public function test_exception_invalid_username_when_existing_user() {
+    public function test_exception_invalid_username_when_existing_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         set_config('usermatchfield', 'email', 'tool_userupsert');
@@ -516,14 +515,16 @@ class user_manager_test extends advanced_testcase {
         unset($data[$this->config->get_data_mapping()['password']]);
 
         $this->expectException(upsert_failed_exception::class);
-        $this->expectExceptionMessage('Error updating profile fields. Error: The username must be in lower case (The username must be in lower case)');
+        $this->expectExceptionMessage(
+            'Error updating profile fields. Error: The username must be in lower case (The username must be in lower case)'
+        );
         $usermanager->upsert_user($data);
     }
 
     /**
      * Test invalid password when an existing user.
      */
-    public function test_exception_invalid_password_when_new_user() {
+    public function test_exception_invalid_password_when_new_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         set_config('usermatchfield', 'email', 'tool_userupsert');
@@ -536,14 +537,16 @@ class user_manager_test extends advanced_testcase {
         $data[$this->config->get_data_mapping()['password']] = 'weak';
 
         $this->expectException(upsert_failed_exception::class);
-        $this->expectExceptionMessage('Error updating profile fields. Error: error/<div>Passwords must be at least 8 characters long.');
+        $this->expectExceptionMessage(
+            'Error updating profile fields. Error: error/<div>Passwords must be at least 8 characters long.'
+        );
         $usermanager->upsert_user($data);
     }
 
     /**
      * Test invalid password when an existing user.
      */
-    public function test_exception_invalid_password_when_existing_user() {
+    public function test_exception_invalid_password_when_existing_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         set_config('usermatchfield', 'email', 'tool_userupsert');
@@ -559,14 +562,16 @@ class user_manager_test extends advanced_testcase {
         $data[$this->config->get_data_mapping()['password']] = 'weak';
 
         $this->expectException(upsert_failed_exception::class);
-        $this->expectExceptionMessage('Error updating profile fields. Error: error/<div>Passwords must be at least 8 characters long.');
+        $this->expectExceptionMessage(
+            'Error updating profile fields. Error: error/<div>Passwords must be at least 8 characters long.'
+        );
         $usermanager->upsert_user($data);
     }
 
     /**
      * Test invalid custom profile fields for a new user.
      */
-    public function test_exception_invalid_custom_profile_field_when_new_user() {
+    public function test_exception_invalid_custom_profile_field_when_new_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         $customfield = $this->add_user_profile_field('newfield', 'text', true);
@@ -588,7 +593,10 @@ class user_manager_test extends advanced_testcase {
         unset($data[$this->config->get_data_mapping()['password']]);
 
         $this->expectException(upsert_failed_exception::class);
-        $this->expectExceptionMessage('Error updating profile fields. Error: Error setting custom field data. Error: profile_field_newfield: This value has already been used.');
+        $this->expectExceptionMessage(
+            'Error updating profile fields. Error: Error setting custom field data. Error: '
+                . 'profile_field_newfield: This value has already been used.'
+        );
 
         $usermanager->upsert_user($data);
     }
@@ -596,7 +604,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test invalid custom profile fields for an existing user.
      */
-    public function test_exception_invalid_custom_profile_field_when_existing_user() {
+    public function test_exception_invalid_custom_profile_field_when_existing_user(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         $customfield = $this->add_user_profile_field('newfield', 'text', true);
@@ -631,14 +639,17 @@ class user_manager_test extends advanced_testcase {
         $data[$this->config->get_data_mapping()['profile_field_newfield']] = 'User 1 Field 1';
 
         $this->expectException(upsert_failed_exception::class);
-        $this->expectExceptionMessage('Error updating profile fields. Error: Error setting custom field data. Error: profile_field_newfield: This value has already been used.');
+        $this->expectExceptionMessage(
+            'Error updating profile fields. Error: Error setting custom field data. Error: '
+                . 'profile_field_newfield: This value has already been used.'
+        );
         $usermanager->upsert_user($data);
     }
 
     /**
      * Test that can set an empty password when creating a user.
      */
-    public function test_creating_a_user_without_a_password() {
+    public function test_creating_a_user_without_a_password(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -657,7 +668,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test that can set a password when updating a user.
      */
-    public function test_updating_a_user_with_a_password() {
+    public function test_updating_a_user_with_a_password(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
 
@@ -682,7 +693,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test status when creating a user.
      */
-    public function test_status_when_a_new_user() {
+    public function test_status_when_a_new_user(): void {
         $this->resetAfterTest();
 
         $this->set_test_config_data();
@@ -726,7 +737,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test status when updating a user.
      */
-    public function test_status_when_existing_user() {
+    public function test_status_when_existing_user(): void {
         $this->resetAfterTest();
 
         $this->set_test_config_data();
@@ -767,7 +778,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test default auth is set.
      */
-    public function test_default_auth_is_set() {
+    public function test_default_auth_is_set(): void {
         $this->resetAfterTest();
 
         $this->set_test_config_data();
@@ -805,7 +816,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test partly update user.
      */
-    public function test_can_partly_update_when_existing_user() {
+    public function test_can_partly_update_when_existing_user(): void {
         $this->resetAfterTest();
 
         $this->set_test_config_data();
@@ -851,7 +862,7 @@ class user_manager_test extends advanced_testcase {
     /**
      * Test user record is not created if something goes wrong.
      */
-    public function test_user_not_created_if_something_goes_wrong() {
+    public function test_user_not_created_if_something_goes_wrong(): void {
         global $DB;
 
         $this->resetAfterTest();
@@ -886,5 +897,4 @@ class user_manager_test extends advanced_testcase {
             $this->assertFalse($DB->record_exists('user', ['username' => 'newuser']));
         }
     }
-
 }

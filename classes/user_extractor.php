@@ -27,7 +27,6 @@ use dml_multiple_records_exception;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class user_extractor {
-
     /**
      * Get extracted from DB user.
      *
@@ -120,11 +119,11 @@ class user_extractor {
         if (!empty($fieldname)) {
             // Make a case-insensitive query for the given email address.
             $select = $DB->sql_equal($fieldname, ':field', false) . ' AND mnethostid = :mnethostid AND deleted = :deleted';
-            $params = array(
+            $params = [
                 'field' => $value,
                 'mnethostid' => $CFG->mnet_localhost_id,
-                'deleted' => 0
-            );
+                'deleted' => 0,
+            ];
 
             if ($excludeuserid) {
                 $select .= ' AND id <> :userid';
@@ -139,5 +138,4 @@ class user_extractor {
 
         return false;
     }
-
 }

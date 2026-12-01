@@ -14,10 +14,10 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace tool_userupsert\tests;
+namespace tool_userupsert;
 
 use advanced_testcase;
-use tool_userupsert\profile_fields;
+use tool_userupsert\tests\test_helper_trait;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -32,13 +32,13 @@ require_once(__DIR__ . '/test_helper_trait.php');
  *
  * @covers \tool_userupsert\profile_fields
  */
-class profile_fields_test extends advanced_testcase {
+final class profile_fields_test extends advanced_testcase {
     use test_helper_trait;
 
     /**
      * Test class constants.
      */
-    public function test_constants() {
+    public function test_constants(): void {
         $this->assertSame(['username', 'idnumber', 'email'], profile_fields::MATCH_FIELDS_FROM_USER_TABLE);
         $this->assertSame(['text'], profile_fields::SUPPORTED_TYPES_OF_PROFILE_FIELDS);
         $this->assertSame('profile_field_', profile_fields::PROFILE_FIELD_PREFIX);
@@ -47,7 +47,7 @@ class profile_fields_test extends advanced_testcase {
     /**
      * Test supported match fields without custom profile fields.
      */
-    public function test_get_supported_match_fields_without_profile_fields() {
+    public function test_get_supported_match_fields_without_profile_fields(): void {
         $expected = [
             'username' => 'Username',
             'idnumber' => 'ID number',
@@ -60,7 +60,7 @@ class profile_fields_test extends advanced_testcase {
     /**
      * Test supported match fields with custom profile fields.
      */
-    public function test_get_supported_match_fields_with_profile_fields() {
+    public function test_get_supported_match_fields_with_profile_fields(): void {
         $this->resetAfterTest();
 
         // Create bunch of profile fields.
@@ -81,7 +81,7 @@ class profile_fields_test extends advanced_testcase {
 
         $profilefields = [
             'profile_field_text1' => 'Test text1',
-            'profile_field_text3' => 'Test text3'
+            'profile_field_text3' => 'Test text3',
         ];
         $expected = array_merge($userfields, $profilefields);
         $this->assertSame($expected, profile_fields::get_supported_match_fields());
@@ -91,7 +91,7 @@ class profile_fields_test extends advanced_testcase {
      * Test data for self::test_is_custom_profile_field().
      * @return array
      */
-    public function is_custom_profile_field_data_provider(): array {
+    public static function is_custom_profile_field_data_provider(): array {
         return [
             ['profile_field_test', true],
             ['profiletest', false],
@@ -112,7 +112,7 @@ class profile_fields_test extends advanced_testcase {
      * @param mixed $value Test value.
      * @param bool $expected Expected value.
      */
-    public function test_is_custom_profile_field($value, bool $expected) {
+    public function test_is_custom_profile_field($value, bool $expected): void {
         $this->assertSame($expected, profile_fields::is_custom_profile_field($value));
     }
 
@@ -120,7 +120,7 @@ class profile_fields_test extends advanced_testcase {
      * Test data for self::test_get_short_name().
      * @return array
      */
-    public function get_short_name_data_provider(): array {
+    public static function get_short_name_data_provider(): array {
         return [
             ['profile_field_test', 'test'],
             ['profile_field_profile_field_test', 'profile_field_test'],
@@ -137,21 +137,21 @@ class profile_fields_test extends advanced_testcase {
      * @param string $value Test value.
      * @param string $expected Expected value.
      */
-    public function test_get_short_name(string $value, string $expected) {
+    public function test_get_short_name(string $value, string $expected): void {
         $this->assertSame($expected, profile_fields::get_field_short_name($value));
     }
 
     /**
      * Test prefixing a custom profile field.
      */
-    public function test_prefix_prefix_custom_profile_field() {
+    public function test_prefix_prefix_custom_profile_field(): void {
         $this->assertSame(profile_fields::PROFILE_FIELD_PREFIX . 'test', profile_fields::prefix_custom_profile_field('test'));
     }
 
     /**
      * Test getting all profile fields.
      */
-    public function test_get_profile_fields() {
+    public function test_get_profile_fields(): void {
         $this->resetAfterTest();
 
         $this->add_user_profile_field('text1', 'text', true);
@@ -189,5 +189,4 @@ class profile_fields_test extends advanced_testcase {
 
         $this->assertSame($expected, profile_fields::get_profile_fields());
     }
-
 }

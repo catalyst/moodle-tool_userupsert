@@ -34,7 +34,6 @@ use tool_userupsert\user_manager;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class upsert extends external_api {
-
     /**
      * Define the parameters schema for the upsert_user function.
      *
@@ -50,7 +49,6 @@ class upsert extends external_api {
             $mappedfields = array_keys($config->get_data_mapping(), $field);
 
             foreach ($mappedfields as $fieldname) {
-
                 // Check if one of the  mapped fields is mandatory field.
                 if (in_array($fieldname, $config->get_mandatory_fields())) {
                     $description .= $extradescription;
@@ -70,7 +68,7 @@ class upsert extends external_api {
         }
 
         return new external_function_parameters([
-            'users' => new external_multiple_structure(new external_single_structure($userfields))
+            'users' => new external_multiple_structure(new external_single_structure($userfields)),
         ]);
     }
 
@@ -90,7 +88,6 @@ class upsert extends external_api {
         $usermanager = new user_manager($config);
 
         foreach ($params['users'] as $user) {
-
             if (!empty($user[$config->get_data_mapping()[$config->get_user_match_field()]])) {
                 $itemid = $user[$config->get_data_mapping()[$config->get_user_match_field()]];
             } else {
@@ -102,7 +99,7 @@ class upsert extends external_api {
                 upsert_succeeded::create([
                     'other' => [
                         'itemid' => $itemid,
-                    ]
+                    ],
                 ])->trigger();
             } catch (\Exception $exception) {
                 $warning = [
@@ -128,10 +125,9 @@ class upsert extends external_api {
             new external_single_structure(
                 [
                     'itemid' => new external_value(PARAM_RAW, 'User matching identificator', VALUE_OPTIONAL),
-                    'error' => new external_value(PARAM_RAW, 'Message to explain the error', VALUE_OPTIONAL)
+                    'error' => new external_value(PARAM_RAW, 'Message to explain the error', VALUE_OPTIONAL),
                 ]
             )
         );
     }
-
 }
