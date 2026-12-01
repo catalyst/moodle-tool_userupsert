@@ -31,5 +31,5 @@ $functions = [
         'description'     => 'Updates or creates a user in Moodle',
         'type'            => 'write',
         'capabilities'    => 'tool/userupsert:upsert',
-    ]
+    ],
 ];

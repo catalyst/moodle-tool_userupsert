@@ -16,7 +16,7 @@
 
 namespace tool_userupsert\event;
 
-use \core\event\base;
+use core\event\base;
 
  /**
   * Event triggered when upsert failed.
@@ -31,7 +31,6 @@ use \core\event\base;
   * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
   */
 class upsert_failed extends base {
-
     /**
      * Initialise the event data.
      */
@@ -75,5 +74,4 @@ class upsert_failed extends base {
             throw new \coding_exception('The \'itemid\' value must be set in other.');
         }
     }
-
 }

@@ -24,7 +24,6 @@ namespace tool_userupsert;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class upsert_failed_exception extends \moodle_exception {
-
     /**
      * Constructor
      *
@@ -32,8 +31,7 @@ class upsert_failed_exception extends \moodle_exception {
      * @param \stdClass|null $a Extra words and phrases that might be required in the error string.
      * @param string|null $debuginfo Additional debug information.
      */
-    public function __construct(string $errorcode, ?\stdClass $a=null, ?string $debuginfo = null) {
+    public function __construct(string $errorcode, ?\stdClass $a = null, ?string $debuginfo = null) {
         parent::__construct($errorcode, 'tool_userupsert', '', $a, $debuginfo);
     }
-
 }

@@ -31,7 +31,6 @@ use moodle_url;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class config {
-
     /**
      * A list of base mandatory fields.
      */
@@ -88,7 +87,7 @@ class config {
             $this->usermatchfield = $config->usermatchfield;
         }
 
-        $fieldmap = array_filter((array)$config, function($value, $key) {
+        $fieldmap = array_filter((array)$config, function ($value, $key) {
             return (preg_match("/^data_map_(.+)$/", $key) && !empty($value));
         }, ARRAY_FILTER_USE_BOTH);
 
@@ -220,8 +219,11 @@ class config {
                 // Display a message that the field can not be mapped because it's too long.
                 $url = new moodle_url('/user/profile/index.php');
                 $a = (object)['fieldname' => s($fieldname), 'shortname' => s($field), 'charlimit' => 67, 'link' => $url->out()];
-                $settings->add(new admin_setting_heading('tool_userupsert/field_not_mapped_'.sha1($field), '',
-                    get_string('cannotmapfield', 'auth', $a)));
+                $settings->add(new admin_setting_heading(
+                    'tool_userupsert/field_not_mapped_' . sha1($field),
+                    '',
+                    get_string('cannotmapfield', 'auth', $a)
+                ));
             } else {
                 $mappingerror = '';
 
@@ -235,8 +237,13 @@ class config {
                 }
 
                 // We are mapping to a remote field here.
-                $settings->add(new admin_setting_configselect("tool_userupsert/data_map_{$field}",
-                    get_string('auth_fieldmapping', 'auth', $description), $mappingerror, '', $choices));
+                $settings->add(new admin_setting_configselect(
+                    "tool_userupsert/data_map_{$field}",
+                    get_string('auth_fieldmapping', 'auth', $description),
+                    $mappingerror,
+                    '',
+                    $choices
+                ));
             }
         }
     }
@@ -286,5 +293,4 @@ class config {
 
         return !empty($field->name) && !strpos($field->name, ' ') && !empty($field->description);
     }
-
 }

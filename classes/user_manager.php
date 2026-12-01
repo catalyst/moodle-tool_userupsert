@@ -24,7 +24,6 @@ namespace tool_userupsert;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class user_manager {
-
     /**
      * A list of valid user statuses.
      */
@@ -177,7 +176,7 @@ class user_manager {
                 $this->validate_email($email);
 
                 if (empty($CFG->allowaccountssameemail) && user_extractor::is_email_taken($email, $userid)) {
-                    throw new upsert_failed_exception('error:emailtaken',  (object)['email' => $email]);
+                    throw new upsert_failed_exception('error:emailtaken', (object)['email' => $email]);
                 }
             }
 
@@ -194,7 +193,7 @@ class user_manager {
             }
 
             if (!exists_auth_plugin($auth)) {
-                throw new upsert_failed_exception('error:invalidauth',  (object)['auth' => $auth]);
+                throw new upsert_failed_exception('error:invalidauth', (object)['auth' => $auth]);
             }
 
             $transaction = $DB->start_delegated_transaction();
@@ -253,7 +252,6 @@ class user_manager {
         if (!in_array($status, self::VALID_USER_STATUSES)) {
             throw new upsert_failed_exception('error:invalidstatus', (object)['status' => $status]);
         }
-
     }
 
     /**
@@ -269,7 +267,6 @@ class user_manager {
         if ($error = email_is_not_allowed($email)) {
             throw new upsert_failed_exception('error:notallowedemail', (object)['email' => $email, 'error' => $error], $error);
         }
-
     }
 
     /**
@@ -305,7 +302,7 @@ class user_manager {
             }
         }
 
-        require_once($CFG->dirroot.'/user/lib.php');
+        require_once($CFG->dirroot . '/user/lib.php');
         if ($user->description === true) {
             // Function get_complete_user_data() sets description = true to avoid keeping in memory.
             // If set to true - don't update based on data from this call.
@@ -318,7 +315,9 @@ class user_manager {
             $debugginginfo  = implode(', ', array_map(
                 function ($v, $k) {
                     return sprintf("%s: %s", $k, $v);
-                }, $errors, array_keys($errors)
+                },
+                $errors,
+                array_keys($errors)
             ));
             throw new upsert_failed_exception('error:customfield', (object)['error' => $debugginginfo], $debugginginfo);
         }
@@ -326,5 +325,4 @@ class user_manager {
         profile_save_data($user);
         user_update_user($user, $updatepasword);
     }
-
 }
