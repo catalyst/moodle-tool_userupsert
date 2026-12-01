@@ -16,8 +16,6 @@
 
 namespace tool_userupsert\tests;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Tests helper.
  *

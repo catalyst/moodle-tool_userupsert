@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace tool_userupsert\tests;
+namespace tool_userupsert;
 
 use advanced_testcase;
 use core_external\external_api;
-use tool_userupsert\config;
 use context_system;
 use tool_userupsert\event\upsert_failed;
 use tool_userupsert\event\upsert_succeeded;
+use tool_userupsert\tests\test_helper_trait;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -122,7 +122,8 @@ final class upsert_test extends advanced_testcase {
             $response['exception']->message
         );
         $this->assertStringContainsString(
-            'users => Invalid parameter value detected (Unexpected keys (invalid) detected in parameter array.): Unexpected keys (invalid) detected in parameter array',
+            'users => Invalid parameter value detected (Unexpected keys (invalid) detected in parameter array.): '
+                . 'Unexpected keys (invalid) detected in parameter array',
             $response['exception']->debuginfo
         );
     }
@@ -253,7 +254,7 @@ final class upsert_test extends advanced_testcase {
     /**
      * Test successful upsert.
      */
-    public function test_upsert_succeed() {
+    public function test_upsert_succeed(): void {
         $this->resetAfterTest();
         $this->set_test_config_data();
         $this->config = new config();

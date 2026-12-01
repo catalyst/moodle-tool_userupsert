@@ -14,10 +14,10 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace tool_userupsert\tests;
+namespace tool_userupsert;
 
 use advanced_testcase;
-use tool_userupsert\profile_fields;
+use tool_userupsert\tests\test_helper_trait;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -91,7 +91,7 @@ final class profile_fields_test extends advanced_testcase {
      * Test data for self::test_is_custom_profile_field().
      * @return array
      */
-    public function is_custom_profile_field_data_provider(): array {
+    public static function is_custom_profile_field_data_provider(): array {
         return [
             ['profile_field_test', true],
             ['profiletest', false],
@@ -120,7 +120,7 @@ final class profile_fields_test extends advanced_testcase {
      * Test data for self::test_get_short_name().
      * @return array
      */
-    public function get_short_name_data_provider(): array {
+    public static function get_short_name_data_provider(): array {
         return [
             ['profile_field_test', 'test'],
             ['profile_field_profile_field_test', 'profile_field_test'],

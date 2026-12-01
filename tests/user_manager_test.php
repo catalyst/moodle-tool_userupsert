@@ -14,13 +14,10 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace tool_userupsert\tests;
+namespace tool_userupsert;
 
 use advanced_testcase;
-use tool_userupsert\config;
-use tool_userupsert\upsert_not_configured_exception;
-use tool_userupsert\upsert_failed_exception;
-use tool_userupsert\user_manager;
+use tool_userupsert\tests\test_helper_trait;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -67,7 +64,7 @@ final class user_manager_test extends advanced_testcase {
      *
      * @return array
      */
-    public function exception_thrown_if_missing_mandatory_field_data_provider(): array {
+    public static function exception_thrown_if_missing_mandatory_field_data_provider(): array {
         $config = new config();
 
         $data = [];
@@ -493,7 +490,9 @@ final class user_manager_test extends advanced_testcase {
         unset($data[$this->config->get_data_mapping()['password']]);
 
         $this->expectException(upsert_failed_exception::class);
-        $this->expectExceptionMessage('Error updating profile fields. Error: The username must be in lower case (The username must be in lower case)');
+        $this->expectExceptionMessage(
+            'Error updating profile fields. Error: The username must be in lower case (The username must be in lower case)'
+        );
         $usermanager->upsert_user($data);
     }
 
@@ -516,7 +515,9 @@ final class user_manager_test extends advanced_testcase {
         unset($data[$this->config->get_data_mapping()['password']]);
 
         $this->expectException(upsert_failed_exception::class);
-        $this->expectExceptionMessage('Error updating profile fields. Error: The username must be in lower case (The username must be in lower case)');
+        $this->expectExceptionMessage(
+            'Error updating profile fields. Error: The username must be in lower case (The username must be in lower case)'
+        );
         $usermanager->upsert_user($data);
     }
 
@@ -536,7 +537,9 @@ final class user_manager_test extends advanced_testcase {
         $data[$this->config->get_data_mapping()['password']] = 'weak';
 
         $this->expectException(upsert_failed_exception::class);
-        $this->expectExceptionMessage('Error updating profile fields. Error: error/<div>Passwords must be at least 8 characters long.');
+        $this->expectExceptionMessage(
+            'Error updating profile fields. Error: error/<div>Passwords must be at least 8 characters long.'
+        );
         $usermanager->upsert_user($data);
     }
 
@@ -559,7 +562,9 @@ final class user_manager_test extends advanced_testcase {
         $data[$this->config->get_data_mapping()['password']] = 'weak';
 
         $this->expectException(upsert_failed_exception::class);
-        $this->expectExceptionMessage('Error updating profile fields. Error: error/<div>Passwords must be at least 8 characters long.');
+        $this->expectExceptionMessage(
+            'Error updating profile fields. Error: error/<div>Passwords must be at least 8 characters long.'
+        );
         $usermanager->upsert_user($data);
     }
 
@@ -588,7 +593,10 @@ final class user_manager_test extends advanced_testcase {
         unset($data[$this->config->get_data_mapping()['password']]);
 
         $this->expectException(upsert_failed_exception::class);
-        $this->expectExceptionMessage('Error updating profile fields. Error: Error setting custom field data. Error: profile_field_newfield: This value has already been used.');
+        $this->expectExceptionMessage(
+            'Error updating profile fields. Error: Error setting custom field data. Error: '
+                . 'profile_field_newfield: This value has already been used.'
+        );
 
         $usermanager->upsert_user($data);
     }
@@ -631,7 +639,10 @@ final class user_manager_test extends advanced_testcase {
         $data[$this->config->get_data_mapping()['profile_field_newfield']] = 'User 1 Field 1';
 
         $this->expectException(upsert_failed_exception::class);
-        $this->expectExceptionMessage('Error updating profile fields. Error: Error setting custom field data. Error: profile_field_newfield: This value has already been used.');
+        $this->expectExceptionMessage(
+            'Error updating profile fields. Error: Error setting custom field data. Error: '
+                . 'profile_field_newfield: This value has already been used.'
+        );
         $usermanager->upsert_user($data);
     }
 
